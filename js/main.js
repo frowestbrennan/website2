@@ -97,23 +97,33 @@ function initAutoPan(target) {
  */
 function initScrollAnimations() {
     const navItems = document.querySelectorAll('.nav-item');
+    const projectCards = document.querySelectorAll('.project-card');
     const scrollHint = document.querySelector('.scroll-hint');
 
-    if (navItems.length === 0) return;
+    if (navItems.length === 0 && projectCards.length === 0) return;
 
     function checkVisibility() {
         const windowHeight = window.innerHeight;
 
+        // Nav items — scale in
         navItems.forEach((item, index) => {
             const rect = item.getBoundingClientRect();
             const itemCenter = rect.top + rect.height / 2;
 
-            // Item is visible when its center is in the viewport
             if (itemCenter < windowHeight * 0.85 && rect.bottom > 0) {
-                // Stagger the animation slightly for each item
                 setTimeout(() => {
                     item.classList.add('visible');
                 }, index * 100);
+            }
+        });
+
+        // Project cards — fade + slide up, staggered
+        projectCards.forEach((card, index) => {
+            const rect = card.getBoundingClientRect();
+            if (rect.top < windowHeight * 0.9 && rect.bottom > 0) {
+                setTimeout(() => {
+                    card.classList.add('visible');
+                }, index * 90);
             }
         });
 
@@ -139,8 +149,8 @@ document.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', function(e) {
         const href = this.getAttribute('href');
 
-        // Only handle internal links
-        if (href && href.startsWith('pages/') || href === '../index.html' || href.startsWith('../pages/')) {
+        // Only handle internal links (relative .html links, not external URLs)
+        if (href && !href.startsWith('http') && !href.startsWith('mailto') && href.endsWith('.html')) {
             e.preventDefault();
             document.body.style.opacity = '0';
             document.body.style.transition = 'opacity 0.3s ease';
