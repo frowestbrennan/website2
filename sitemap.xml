@@ -7,6 +7,12 @@
         <changefreq>monthly</changefreq>
     </url>
     <url>
+        <loc>https://forrestbrennan.com/filming.html</loc>
+        <lastmod>2026-12-01</lastmod>
+        <priority>0.8</priority>
+        <changefreq>monthly</changefreq>
+    </url>
+    <url>
         <loc>https://forrestbrennan.com/filming-immersive.html</loc>
         <lastmod>2026-05-26</lastmod>
         <priority>0.9</priority>
@@ -21,6 +27,12 @@
     <url>
         <loc>https://forrestbrennan.com/live-events.html</loc>
         <lastmod>2026-05-26</lastmod>
+        <priority>0.8</priority>
+        <changefreq>monthly</changefreq>
+    </url>
+    <url>
+        <loc>https://forrestbrennan.com/editing-vfx.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <priority>0.8</priority>
         <changefreq>monthly</changefreq>
     </url>

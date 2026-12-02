@@ -504,6 +504,7 @@ a {
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: rgba(255, 255, 255, 0.6);
+    margin-top: 0;
     margin-bottom: 1rem;
 }
 
