@@ -28,7 +28,7 @@ document.querySelectorAll('.video-embed[data-yt]').forEach(el => {
     });
     el.addEventListener('click', () => {
         const iframe = document.createElement('iframe');
-        iframe.src = `https://www.youtube-nocookie.com/embed/${el.dataset.yt}?autoplay=1&rel=0`;
+        iframe.src = `https://www.youtube-nocookie.com/embed/${el.dataset.yt}?autoplay=1&rel=0${el.dataset.start ? '&start=' + el.dataset.start : ''}`;
         iframe.title = el.dataset.title || 'Video';
         iframe.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
         iframe.allowFullscreen = true;
